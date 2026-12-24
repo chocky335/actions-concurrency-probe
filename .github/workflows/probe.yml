@@ -47,6 +47,7 @@ jobs:
 
   control:
     needs: prebuild
+    if: ${{ !inputs.failSibling }}
     runs-on: ubuntu-24.04
     concurrency:
       group: control-${{ needs.prebuild.outputs.GROUP }}
